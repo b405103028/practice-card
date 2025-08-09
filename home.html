@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日驚喜</title>
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            overflow: hidden;
+        }
+        
+        iframe {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            display: block;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        #flashlight-frame {
+            z-index: 1;
+        }
+        
+        #celebrate-frame {
+            z-index: 2;
+        }
+        
+        #gift-frame {
+            z-index: 3;
+        }
+        
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        .fade-transition {
+            transition: none;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .visible {
+            display: block;
+        }
+        
+        .black-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #111;
+            z-index: 999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .black-screen.show {
+            opacity: 1;
+        }
+        
+        #gift-frame.circle-reveal {
+            clip-path: circle(18% at center);
+        }
+        
+        #gift-frame.circle-reveal.animation {
+            animation: circleExpand 1.2s ease-in-out forwards;
+        }
+        
+        @keyframes circleExpand {
+            0% {
+                clip-path: circle(18% at center);
+            }
+            30% {
+                clip-path: circle(3% at center);
+            }
+            100% {
+                clip-path: circle(75% at center);
+            }
+        }
+        
+        .flicker {
+            animation: flicker 0.3s ease-in-out 3;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* 重播按鈕樣式 */
+        #replay-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #e2e3e3, #d5d6d6);
+            color: #333;
+            border: 2px solid #e2e3e3;
+            border-radius: 50px;
+            padding: 10px 15px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(226, 227, 227, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: none;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+        
+        #replay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(226, 227, 227, 0.5);
+            background: linear-gradient(135deg, #eeefef, #e2e3e3);
+            border-color: #eeefef;
+        }
+        
+        #replay-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(226, 227, 227, 0.4);
+        }
+        
+        #replay-button.show {
+            display: block;
+            animation: slideInUp 0.5s ease-out;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 密碼輸入界面 - 手電筒風格 */
+        #password-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-family: "Microsoft JhengHei", sans-serif;
+            gap: 20px;
+        }
+        
+        #password-input {
+            padding: 18px 30px;
+            font-size: 18px;
+            background: rgba(30, 30, 30, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            text-align: center;
+            outline: none;
+            color: #fff;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1),
+                        inset 0 0 20px rgba(255, 255, 255, 0.05);
+            width: 280px;
+        }
+        
+        #password-overlay.hidden {
+            display: none;
+        }
+        
+        #password-input:focus {
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3),
+                        0 0 60px rgba(255, 255, 255, 0.1),
+                        inset 0 0 30px rgba(255, 255, 255, 0.1);
+            background: rgba(40, 40, 40, 0.9);
+        }
+        
+        #password-input.error {
+            border-color: #ff4757;
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.4),
+                        0 0 60px rgba(255, 71, 87, 0.2),
+                        inset 0 0 20px rgba(255, 71, 87, 0.1);
+            background: rgba(40, 20, 20, 0.9);
+        }
+        
+        #password-submit {
+            position: relative;
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(40, 40, 40, 0.95));
+            color: #fff;
+            border: 1px solid transparent;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.15),
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            min-width: 120px;
+            overflow: hidden;
+            text-transform: uppercase;
+            font-family: inherit;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.3),
+                0 0 20px rgba(255, 255, 255, 0.1),
+                0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        #password-submit::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(255, 255, 255, 0.1), 
+                rgba(255, 255, 255, 0.4), 
+                rgba(255, 255, 255, 0.1));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        #password-submit::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+        
+        #password-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 0 40px rgba(255, 255, 255, 0.3),
+                0 0 80px rgba(255, 255, 255, 0.15),
+                0 8px 25px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(50, 50, 50, 0.95));
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 0.5),
+                0 0 30px rgba(255, 255, 255, 0.2),
+                0 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        #password-submit:hover::before {
+            opacity: 1;
+        }
+        
+        #password-submit:hover::after {
+            width: 100px;
+            height: 100px;
+        }
+        
+        #password-submit:active {
+            transform: translateY(-1px);
+            box-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.2),
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        #password-submit:focus {
+            outline: none;
+            box-shadow: 
+                0 0 40px rgba(255, 255, 255, 0.4),
+                0 0 80px rgba(255, 255, 255, 0.2),
+                0 8px 25px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 神秘脈動動畫 */
+        @keyframes mysteriousPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px rgba(255, 255, 255, 0.15),
+                    0 4px 15px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                box-shadow: 
+                    0 0 35px rgba(255, 255, 255, 0.25),
+                    0 0 70px rgba(255, 255, 255, 0.1),
+                    0 4px 15px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            }
+        }
+        
+        #password-submit.pulse {
+            animation: mysteriousPulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="password-overlay">
+        <input type="password" id="password-input" maxlength="20">
+        <button id="password-submit">ENTER</button>
+    </div>
+    
+    <div class="container">
+        <iframe id="flashlight-frame" class="fade-transition hidden" scrolling="no"></iframe>
+        <iframe id="celebrate-frame" class="fade-transition hidden" scrolling="no"></iframe>
+        <iframe id="gift-frame" class="fade-transition hidden" scrolling="no"></iframe>
+        <div id="black-screen" class="black-screen"></div>
+        <button id="replay-button">🔙</button>
+    </div>
+
+    <script>
+        // SHA-256 哈希函數
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            return hashHex;
+        }
+        
+        // 加鹽哈希函數
+        async function hashPasswordWithSalt(password, salt) {
+            const saltedPassword = password + salt;
+            return await sha256(saltedPassword);
+        }
+        
+        // 密碼設定 - 使用 Lily 作為鹽值的哈希
+        const SALT = "Lily";
+        const CORRECT_PASSWORD_HASH = "bc2c50ce2744276519bf025e272b15635622ca276b1c6eba28f5014bb574689e";
+        let isPasswordCorrect = false;
+        let isInitializing = false; // 追蹤是否正在初始化
+        
+        // 密碼驗證功能
+        function initPasswordValidation() {
+            const passwordOverlay = document.getElementById('password-overlay');
+            const passwordInput = document.getElementById('password-input');
+            const passwordSubmit = document.getElementById('password-submit');
+            
+            // 為按鈕添加神秘脈動效果
+            passwordSubmit.classList.add('pulse');
+            
+            async function checkPassword() {
+                const inputPassword = passwordInput.value.trim();
+                const inputPasswordHash = await hashPasswordWithSalt(inputPassword, SALT);
+                
+                if (inputPasswordHash === CORRECT_PASSWORD_HASH) {
+                    // 密碼正確
+                    isPasswordCorrect = true;
+                    passwordOverlay.classList.add('hidden');
+                    startApplication();
+                    passwordInput.classList.remove('error');
+                    passwordSubmit.classList.remove('pulse'); // 停止脈動
+                } else {
+                    // 密碼錯誤 - 輸入框邊框變紅
+                    passwordInput.classList.add('error');
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    
+                    // 搖動效果
+                    passwordInput.style.animation = 'shake 0.5s ease-in-out';
+                    setTimeout(() => {
+                        passwordInput.style.animation = '';
+                        // 2秒後移除錯誤樣式
+                        setTimeout(() => {
+                            passwordInput.classList.remove('error');
+                        }, 2000);
+                    }, 500);
+                }
+            }
+            
+            passwordSubmit.addEventListener('click', checkPassword);
+            passwordInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    checkPassword();
+                }
+            });
+            
+            // 自動聚焦到密碼輸入框
+            passwordInput.focus();
+        }
+        
+        // 添加搖動動畫
+        const shakeAnimation = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        const style = document.createElement('style');
+        style.textContent = shakeAnimation;
+        document.head.appendChild(style);
+        
+        let currentPhase = 'flashlight';
+        let switchTimer = null;
+        
+        // 設定切換時間（毫秒）
+        const FLASHLIGHT_DURATION = 3500; // 3.5秒後切換到煙火
+        const CELEBRATE_DURATION = 11700; // 11.7秒後切換到生日卡片
+
+        function switchToFireworks() {
+            const flashlightFrame = document.getElementById('flashlight-frame');
+            const celebrateFrame = document.getElementById('celebrate-frame');
+            const blackScreen = document.getElementById('black-screen');
+            
+            if (currentPhase === 'flashlight') {
+                // 第一步：手電筒閃爍效果
+                flashlightFrame.classList.add('flicker');
+                
+                setTimeout(() => {
+                    // 第二步：隱藏手電筒，顯示黑屏
+                    flashlightFrame.classList.remove('visible');
+                    flashlightFrame.classList.add('hidden');
+                    blackScreen.style.display = 'flex';
+                    
+                    // 觸發黑屏淡入效果
+                    setTimeout(() => {
+                        blackScreen.classList.add('show');
+                    }, 10);
+                    
+                    // 第三步：黑屏後啟動煙火（縮短等待時間）
+                    setTimeout(() => {
+                        // 重新載入煙火頁面以確保動畫重新開始
+                        celebrateFrame.src = celebrateFrame.src;
+                        
+                        // 淡出黑屏並顯示煙火
+                        blackScreen.classList.remove('show');
+                        celebrateFrame.classList.remove('hidden');
+                        celebrateFrame.classList.add('visible');
+                        
+                        setTimeout(() => {
+                            blackScreen.style.display = 'none';
+                        }, 300);
+                        
+                        currentPhase = 'celebrate';
+                        
+                        // 開始計時，準備切換到生日卡片
+                        startGiftTimer();
+                    }, 500); // 黑屏時間
+                }, 300); // 閃爍後延遲
+            }
+        }
+
+        function switchToGift() {
+            const celebrateFrame = document.getElementById('celebrate-frame');
+            const giftFrame = document.getElementById('gift-frame');
+            const blackScreen = document.getElementById('black-screen');
+            
+            if (currentPhase === 'celebrate') {
+                // 第一步：顯示黑屏過場
+                blackScreen.style.display = 'flex';
+                setTimeout(() => {
+                    blackScreen.classList.add('show');
+                }, 10);
+                
+                setTimeout(() => {
+                    // 第二步：隱藏煙火，準備生日卡片
+                    celebrateFrame.classList.remove('visible');
+                    celebrateFrame.classList.add('hidden');
+                    
+                    // 第三步：開始圓形擴展過場效果
+                    setTimeout(() => {
+                        // 隱藏黑屏
+                        blackScreen.classList.remove('show');
+                        blackScreen.style.display = 'none';
+                        
+                        // 重新載入生日卡片並以小圓形開始顯示
+                        giftFrame.src = giftFrame.src;
+                        giftFrame.classList.remove('hidden');
+                        giftFrame.classList.add('visible', 'circle-reveal');
+                        
+                        // 開始擴大圓形
+                        setTimeout(() => {
+                            giftFrame.classList.add('animation');
+                        }, 300);
+                        
+                        // 動畫完成後移除圓形效果並顯示重播按鈕
+                        setTimeout(() => {
+                            giftFrame.classList.remove('circle-reveal', 'animation');
+                            
+                            // 顯示重播按鈕
+                            const replayButton = document.getElementById('replay-button');
+                            replayButton.classList.add('show');
+                        }, 1800);
+                        
+                        currentPhase = 'gift';
+                    }, 200);
+                }, 50);
+            }
+        }
+        
+        // 監聽各頁面的消息
+        window.addEventListener('message', function(event) {
+            if (event.data === 'flashlight-complete') {
+                switchToFireworks();
+            } else if (event.data === 'celebrate-complete') {
+                switchToGift();
+            }
+        });
+        
+        // 自動切換計時器 - 手電筒到煙火
+        function startAutoSwitch() {
+            // 確保沒有重複的計時器
+            if (switchTimer) {
+                clearTimeout(switchTimer);
+            }
+            
+            switchTimer = setTimeout(() => {
+                switchToFireworks();
+            }, FLASHLIGHT_DURATION);
+        }
+        
+        // 自動切換計時器 - 煙火到生日卡片
+        function startGiftTimer() {
+            switchTimer = setTimeout(() => {
+                switchToGift();
+            }, CELEBRATE_DURATION);
+        }
+        
+        // 重播功能
+        function restartAnimation() {
+            // 隱藏重播按鈕
+            const replayButton = document.getElementById('replay-button');
+            replayButton.classList.remove('show');
+            
+            // 清除任何正在運行的計時器
+            if (switchTimer) {
+                clearTimeout(switchTimer);
+                switchTimer = null;
+            }
+            
+            // 重置所有iframe狀態
+            const flashlightFrame = document.getElementById('flashlight-frame');
+            const celebrateFrame = document.getElementById('celebrate-frame');
+            const giftFrame = document.getElementById('gift-frame');
+            const blackScreen = document.getElementById('black-screen');
+            
+            // 隱藏黑屏
+            blackScreen.classList.remove('show');
+            blackScreen.style.display = 'none';
+            
+            // 重置所有frame狀態並清空src
+            flashlightFrame.classList.remove('visible', 'flicker');
+            flashlightFrame.classList.add('hidden');
+            celebrateFrame.classList.remove('visible');
+            celebrateFrame.classList.add('hidden');
+            giftFrame.classList.remove('visible', 'circle-reveal', 'animation');
+            giftFrame.classList.add('hidden');
+            
+            // 清空所有iframe的src，確保停止動畫
+            flashlightFrame.src = '';
+            celebrateFrame.src = '';
+            giftFrame.src = '';
+            
+            // 重置階段
+            currentPhase = 'flashlight';
+            
+            // 直接重新開始動畫，不需要密碼驗證
+            setTimeout(() => {
+                startApplication();
+            }, 100);
+        }
+        
+        // 重播按鈕點擊事件
+        document.getElementById('replay-button').addEventListener('click', restartAnimation);
+        
+        // 應用程式開始函數（密碼驗證後調用）
+        function startApplication() {
+            isInitializing = true; // 設定初始化標誌
+            
+            // 載入並顯示手電筒iframe
+            const flashlightFrame = document.getElementById('flashlight-frame');
+            const celebrateFrame = document.getElementById('celebrate-frame');
+            const giftFrame = document.getElementById('gift-frame');
+            
+            // 設定iframe的src並顯示手電筒
+            flashlightFrame.src = 'flashlight.html';
+            celebrateFrame.src = 'celebrate.html';
+            giftFrame.src = 'gift.html';
+            
+            // 等待手電筒iframe載入完成後開始動畫
+            flashlightFrame.onload = function() {
+                flashlightFrame.classList.remove('hidden');
+                flashlightFrame.classList.add('visible');
+                
+                // 等待1秒讓手電筒動畫完全啟動後再開始計時器，並清除初始化標誌
+                setTimeout(() => {
+                    isInitializing = false; // 清除初始化標誌
+                    startAutoSwitch();
+                }, 1000); // 增加到1秒確保手電筒完全啟動
+                
+                // 移除onload事件避免重複觸發
+                flashlightFrame.onload = null;
+            };
+        }
+        
+        // 頁面載入後初始化密碼驗證
+        window.addEventListener('load', function() {
+            initPasswordValidation();
+        });
+    </script>
+</body>
+</html>

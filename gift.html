@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快樂</title>
+    <!-- Typed.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<style>
+    html, body, .container {
+	height: 100%;
+}
+
+body {
+	background: #c0d6df;
+	overflow: hidden !important;
+	margin: 0;
+	padding: 20px;
+	min-height: 100vh;
+	max-height: 100vh;
+	width: 100vw;
+	max-width: 100vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	font-family: "Comic Sans MS", Arial, Helvetica, sans-serif;
+	box-sizing: border-box;
+}
+
+.merrywrap{
+  position: relative;
+  width: 100%;
+  height: 350px;
+  margin-top: 30px;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.giftbox{
+  position: absolute;
+  width:300px;
+  height:200px;
+  z-index:10;
+  cursor: pointer;
+  /* 強制禮物盒置中 */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.step-1 .giftbox{
+  animation:wobble 0.5s linear infinite forwards;
+}
+
+.step-1 .cover{
+   animation:wobbleCover 0.5s linear infinite  0.1s forwards;
+}
+
+.giftbox > div{
+  background: #34495e;
+  position: absolute;
+}
+
+.giftbox > div:after,
+.giftbox > div:before{
+  position: absolute;
+  content:"";
+  top: 0;
+}
+
+.giftbox:after{
+  position: absolute;
+  color:#fff;
+  width:100%;
+  content:"Click Me!";
+  left: 0;
+  top: 50%;
+  font-size: 24px;
+  text-align: center;
+  transform: translate(0, -50%) rotate(-20deg);
+  transform-origin: center center;
+}
+
+.cover{
+  width:100%;
+  top: 0;
+  left: 0;
+  height:25%;
+  z-index:2;
+}
+
+.cover:before{
+  position: absolute;
+  height:100%;
+  left: 50%;
+  width:50px;
+  transform:translateX(-50%);
+  background:#fdc56d;
+}
+
+.cover > div{
+  position: absolute;
+  width:50px;
+  height:50px;
+  left:50%;
+  top:-50px;
+  transform:translateX(-50%);
+}
+
+.cover > div:before,
+.cover > div:after{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  content:"";
+  box-shadow:inset 0 0 0 15px #fdc56d;
+  border-radius:30px;
+  transform-origin:50% 100%;
+}
+
+.cover > div:before{
+  transform:translateX(-45%) skewY(40deg);
+}
+
+.cover > div:after{
+  transform:translateX(45%) skewY(-40deg);
+}
+
+.box{
+  right:5%;
+  left:5%;
+  height:80%;
+  bottom: 0;
+}
+
+.box:before{ 
+  width:50px;
+  height:100%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#fdc56d;
+}
+
+.box:after{
+  width:100%;
+  height:30px;
+  background:rgba(0,0,0,0.2);
+}
+.icons{
+  position:absolute;
+  left: 0; 
+  top:50%;
+  width: 100%;
+  height: auto; 
+  transform:translateY(-50%); 
+}
+
+.icons .row{
+  width:100%;
+  text-align: center; 
+}
+
+.icons .row span{ 
+  color: #fff;
+  text-shadow: 5px 5px 0 #ca3121;
+  font-size: 84px;   
+  display: inline-block;
+  opacity:0;
+  transition: transform 0.5s ease-in, opacity 0.7s;
+}
+
+.step-1 .icons .row span{
+  opacity:1;
+}
+
+.step-2 .giftbox:after{
+  opacity:0;
+}
+
+.step-3 .giftbox,
+.step-4 .giftbox{
+  opacity: 0;
+  z-index:1;
+}
+
+.step-3 .giftbox:after,
+.step-4 .giftbox:after{
+  opacity:0;
+}
+
+/* 確保卡片在後續步驟中保持顯示 */
+.step-3 .card-container,
+.step-4 .card-container {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 禮物盒打開後氣球保持隱藏 */
+body.step-3 .balloon,
+body.step-4 .balloon{
+  opacity: 0;
+}
+
+.step-2 .giftbox .cover{
+  animation:flyUp 0.4s ease-in forwards;
+}
+
+.step-2 .giftbox .box{
+  animation:flyDown 0.2s ease-in 0.05s forwards;
+}
+@keyframes wobble{
+  25%{
+    transform: translate(-50%, -50%) rotate(4deg);
+  }
+  75%{
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+}
+@keyframes wobbleCover{
+  25%{
+    transform: rotate(4deg);
+  }
+  75%{
+    transform: rotate(-2deg);
+  }
+}
+@keyframes flyUp{
+  75%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-1000px) rotate(20deg);
+    opacity:0;
+  }
+}
+@keyframes flyDown{
+  75%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(100%);
+    opacity:0;
+  }
+}
+
+/* 氣球飛出去的動畫 - 增大移動距離讓效果更明顯 */
+@keyframes balloonFlyAway1{
+  0%{
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100%{
+    transform: translate(-400px, -500px) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes balloonFlyAway2{
+  0%{
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100%{
+    transform: translate(400px, -500px) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes balloonFlyAway3{
+  0%{
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100%{
+    transform: translate(-300px, -600px) rotate(-60deg);
+    opacity: 0;
+  }
+}
+
+@keyframes balloonFlyAway4{
+  0%{
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100%{
+    transform: translate(500px, -400px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes balloonFlyAway5{
+  0%{
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100%{
+    transform: translate(-500px, -450px) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+/* 禮物盒打開時氣球飛出效果 - 使用 body 級別的選擇器 */
+body.step-2 .happy .balloon:nth-child(1){
+  animation: balloonFlyAway1 1.5s ease-out 0.2s forwards !important;
+}
+
+body.step-2 .happy .balloon:nth-child(2){
+  animation: balloonFlyAway2 1.5s ease-out 0.3s forwards !important;
+}
+
+body.step-2 .happy .balloon:nth-child(3){
+  animation: balloonFlyAway3 1.5s ease-out 0.1s forwards !important;
+}
+
+body.step-2 .happy .balloon:nth-child(4){
+  animation: balloonFlyAway4 1.5s ease-out 0.4s forwards !important;
+}
+
+body.step-2 .happy .balloon:nth-child(5){
+  animation: balloonFlyAway5 1.5s ease-out 0.25s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(1){
+  animation: balloonFlyAway2 1.5s ease-out 0.15s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(2){
+  animation: balloonFlyAway4 1.5s ease-out 0.35s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(3){
+  animation: balloonFlyAway1 1.5s ease-out 0.05s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(4){
+  animation: balloonFlyAway5 1.5s ease-out 0.45s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(5){
+  animation: balloonFlyAway3 1.5s ease-out 0.2s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(6){
+  animation: balloonFlyAway1 1.5s ease-out 0.3s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(7){
+  animation: balloonFlyAway4 1.5s ease-out 0.1s forwards !important;
+}
+
+body.step-2 .birthday .balloon:nth-child(8){
+  animation: balloonFlyAway2 1.5s ease-out 0.5s forwards !important;
+}
+
+.step-1 .icons .row span{
+  opacity:0;
+}
+.step-1 .icons .row span:first-child { 
+	    transform: translateY(700%) translateX(600%);
+}
+.step-1 .icons .row span:nth-child(2) { 
+	    transform: translateY(700%) translateX(500%);
+}
+.step-1 .icons .row span:nth-child(3) { 
+	    transform: translateY(700%) translateX(400%);
+}
+.step-1 .icons .row span:nth-child(4) { 
+	    transform: translateY(700%) translateX(300%);
+}
+.step-1 .icons .row span:nth-child(5) { 
+	    transform: translateY(700%) translateX(200%);
+}
+.step-1 .icons .row span:nth-child(6) { 
+	    transform: translateY(700%) translateX(100%);
+}
+.step-1 .icons .row span:nth-child(7) { 
+	    transform: translateY(700%) translateX(0);
+}
+.step-1 .icons .row span:nth-child(8) { 
+	    transform: translateY(700%) translateX(-100%);
+}
+.step-1 .icons .row span:nth-child(9) { 
+	    transform: translateY(700%) translateX(-200%);
+}
+.step-1 .icons .row span:nth-child(10) { 
+	    transform: translateY(700%) translateX(-300%);
+}  
+.step-1 .icons .row span:nth-child(11) { 
+	    transform: translateY(700%) translateX(-400%);
+} 
+.step-1 .icons .row span:nth-child(12) { 
+	    transform: translateY(700%) translateX(-500%);
+} 
+.step-1 .icons .row span:nth-child(13) { 
+	    transform: translateY(700%) translateX(-600%);
+} 
+.step-2 .icons .row span:nth-child(2) {
+	-webkit-transition-delay: 0.1s;
+	transition-delay: 0.1s;
+}
+
+.step-2 .icons .row span:nth-child(3) {
+	-webkit-transition-delay: 0.15s;
+	transition-delay: 0.15s;
+}
+
+.step-2 .icons .row span:nth-child(4) {
+	-webkit-transition-delay: 0.2s;
+	transition-delay: 0.2s;
+}
+
+.step-2 .icons .row span:nth-child(5) {
+	-webkit-transition-delay: 0.25s;
+	transition-delay: 0.25s;
+}
+
+.step-2 .icons .row span:nth-child(6) {
+	-webkit-transition-delay: 0.3s;
+	transition-delay: 0.3s;
+}
+
+.step-2 .icons .row span:nth-child(7) {
+	-webkit-transition-delay: 0.35s;
+	transition-delay: 0.35s;
+}
+.step-2 .icons .row span:nth-child(8) {
+	-webkit-transition-delay: 0.4s;
+	transition-delay: 0.4s;
+}
+.step-2 .icons .row span:nth-child(9) {
+	-webkit-transition-delay: 0.45s;
+	transition-delay: 0.45s;
+}
+.step-2 .icons .row span:nth-child(10) {
+	-webkit-transition-delay: 0.5s;
+	transition-delay: 0.5s;
+}
+.step-2 .icons .row span:nth-child(11) {
+	-webkit-transition-delay: 0.55s;
+	transition-delay: 0.55s;
+}
+.step-2 .icons .row span:nth-child(12) {
+	-webkit-transition-delay: 0.6s;
+	transition-delay: 0.6s;
+}
+.step-2 .icons .row span:nth-child(13) {
+	-webkit-transition-delay: 0.65s;
+	transition-delay: 0.65s;
+}
+.step-2 .icons span,.step-3 .icons span,.step-4 .icons span {
+	opacity: 0.7; 
+	transition-timing-function: cubic-bezier(0.000, 0.000, 0.200, 0.910);
+}
+.step-4 .icons .row span,.step-3 .icons .row span { 
+	animation: wobble 0.6s linear infinite forwards;
+}
+
+.step-4 .icons .row span:nth-child(even),.step-3 .icons .row span:nth-child(even) { 
+	animation-duration: 0.7s;
+}
+
+/* 氣球相關樣式 */
+:root {
+  --balloon1-bg-color: #eaeaeae6;
+  --balloon2-bg-color: #e8dab2e6;
+  --balloon3-bg-color: #dd6e42e3;
+  --balloon4-bg-color: #4f6d7ad6;
+  --balloon5-bg-color: #eaeaeae6;
+
+  --balloon-anim-1: balloon1 15s ease infinite;
+  --balloon-anim-2: balloon2 5s ease infinite;
+  --balloon-anim-3: balloon3 10s ease infinite;
+  --balloon-anim-4: balloon4 5s ease infinite;
+  --balloon-anim-5: balloon5 15s ease infinite;
+  --balloon-anim-6: balloon7 5s ease infinite;
+}
+
+.happy,
+.birthday {
+  flex-direction: row;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 3px 0;
+  /* 給氣球足夠的空間，避免被切掉 */
+  padding: 20px 10px;
+  width: 100%;
+}
+
+.balloon {
+  width: 76px;
+  height: 100px;
+  margin: 10px;
+  border-radius: 80%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.balloon::after {
+  position: absolute;
+  bottom: -16px;
+  left: 31px;
+  content: "\2713";
+  transform: rotate(180deg);
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.happy .balloon::before,
+.birthday .balloon::before {
+  position: absolute;
+  top: calc(50% - 15px);
+  left: calc(50% - 10px);
+  font-size: 30px;
+  color: #4f6d7a;
+  font-family: "Comic Sans MS", Arial, Helvetica, sans-serif;
+}
+
+.happy .balloon:nth-child(1)::before {
+  content: "H";
+}
+.happy .balloon:nth-child(2)::before {
+  content: "A";
+}
+.happy .balloon:nth-child(3)::before {
+  content: "P";
+}
+.happy .balloon:nth-child(4)::before {
+  content: "P";
+}
+.happy .balloon:nth-child(5)::before {
+  content: "Y";
+}
+.birthday .balloon:nth-child(1)::before {
+  content: "B";
+}
+.birthday .balloon:nth-child(2)::before {
+  content: "I";
+}
+.birthday .balloon:nth-child(3)::before {
+  content: "R";
+}
+.birthday .balloon:nth-child(4)::before {
+  content: "T";
+}
+.birthday .balloon:nth-child(5)::before {
+  content: "H";
+}
+.birthday .balloon:nth-child(6)::before {
+  content: "D";
+}
+.birthday .balloon:nth-child(7)::before {
+  content: "A";
+}
+.birthday .balloon:nth-child(8)::before {
+  content: "Y";
+}
+
+@keyframes balloon1 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-10deg);
+  }
+  50% {
+    transform: translate(0, 30px) rotate(10deg);
+  }
+}
+
+@keyframes balloon2 {
+  0%,
+  100% {
+    transform: translate(-20px, 40px) rotate(15deg);
+  }
+  50% {
+    transform: translate(0, -10px) rotate(-5deg);
+  }
+}
+
+@keyframes balloon3 {
+  0%,
+  100% {
+    transform: translate(-30px, 0) rotate(-10deg);
+  }
+  50% {
+    transform: translate(0, -20px) rotate(20deg);
+  }
+}
+
+@keyframes balloon4 {
+  0%,
+  100% {
+    transform: translate(-10px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(0, 20px) rotate(30deg);
+  }
+}
+
+@keyframes balloon5 {
+  0%,
+  100% {
+    transform: translate(10px, 0) rotate(20deg);
+  }
+  50% {
+    transform: translate(0, 30px) rotate(-20deg);
+  }
+}
+
+@keyframes balloon7 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(15deg);
+  }
+  50% {
+    transform: translate(0, 0) rotate(-15deg);
+  }
+}
+
+.balloon1 {
+  background: var(--balloon1-bg-color);
+  box-shadow: inset 10px 10px 10px #c7c3c3e6;
+}
+.balloon1::after {
+  color: var(--balloon1-bg-color);
+}
+
+.balloon2 {
+  background: var(--balloon2-bg-color);
+  box-shadow: inset 10px 10px 10px #d5c7a1;
+}
+.balloon2::after {
+  color: var(--balloon2-bg-color);
+}
+
+.balloon3 {
+  background: var(--balloon3-bg-color);
+  box-shadow: inset 10px 10px 10px #cf6840;
+}
+.balloon3::after {
+  color: var(--balloon3-bg-color);
+}
+
+.balloon4 {
+  background: var(--balloon4-bg-color);
+  box-shadow: inset 10px 10px 10px #4f6d7a;
+}
+.balloon4::after {
+  color: var(--balloon4-bg-color);
+}
+.balloon5 {
+  background: var(--balloon5-bg-color);
+  box-shadow: inset 10px 10px 10px #cbc8c8;
+}
+.balloon5::after {
+  color: var(--balloon5-bg-color);
+}
+
+.balloon-anim1 {
+  animation: var(--balloon-anim-1);
+}
+.balloon-anim2 {
+  animation: var(--balloon-anim-2);
+}
+.balloon-anim3 {
+  animation: var(--balloon-anim-3);
+}
+.balloon-anim4 {
+  animation: var(--balloon-anim-4);
+}
+.balloon-anim5 {
+  animation: var(--balloon-anim-5);
+}
+.balloon-anim6 {
+  animation: var(--balloon-anim-6);
+}
+
+/* 響應式設計 */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 15px;
+    justify-content: center;
+  }
+  
+  .happy,
+  .birthday {
+    margin: 2px 0;
+    padding: 15px 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .balloon {
+    width: 55px;
+    height: 75px;
+    margin: 6px;
+  }
+  
+  .happy .balloon::before,
+  .birthday .balloon::before {
+    font-size: 22px;
+    top: calc(50% - 11px);
+    left: calc(50% - 7px);
+  }
+  
+  .balloon::after {
+    left: 24px;
+    font-size: 14px;
+  }
+  
+  .giftbox {
+    width: 250px;
+    height: 170px;
+    /* 確保平板版禮物盒也絕對置中 */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .giftbox:after {
+    font-size: 20px;
+    left: 0;
+    bottom: -8px;
+    transform: rotate(-20deg);
+    transform-origin: center center;
+  }
+  
+  .merrywrap {
+    height: 280px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+    /* 確保禮物盒容器置中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .cover > div {
+    width: 42px;
+    height: 42px;
+    top: -42px;
+  }
+  
+  .cover:before,
+  .box:before {
+    width: 42px;
+  }
+  
+  /* 卡片響應式設定 - 平板版 */
+  .card-container #wrapper {
+    width: clamp(280px, 65vw, 350px) !important;
+    height: clamp(280px, 65vw, 350px) !important;
+    /* 移除過度限制 */
+  }
+  
+  /* 移除會造成頁面變大的hover效果 - 在觸控裝置上禁用 */
+  .card-container #wrapper:hover {
+    transform: none !important;
+  }
+  
+  /* 平板版卡片容器 hover 狀態 - 只在非觸控裝置上生效 */
+  @media (hover: hover) and (pointer: fine) {
+    .step-2 .card-container #wrapper:hover {
+      transform: translateY(clamp(60px, 20vw, 120px)) !important;
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  body {
+    padding: 10px;
+    justify-content: center;
+  }
+  
+  .happy,
+  .birthday {
+    margin: 5px 0;
+    padding: 18px 5px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .balloon {
+    width: 35px;
+    height: 50px;
+    margin: 4px;
+    /* 給動畫足夠空間 */
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+  }
+  
+  .happy .balloon::before,
+  .birthday .balloon::before {
+    font-size: 16px;
+    top: calc(50% - 8px);
+    left: calc(50% - 5px);
+  }
+  
+  .balloon::after {
+    left: 15px;
+    font-size: 10px;
+    bottom: -12px;
+  }
+  
+  .giftbox {
+    width: 180px;
+    height: 120px;
+    min-width: 180px;
+    min-height: 120px;
+    flex-shrink: 0;
+    /* 確保手機版禮物盒也左右置中 */
+    margin: 0 auto;
+  }
+  
+  .giftbox:after {
+    font-size: 14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-20deg);
+    transform-origin: center 0;
+  }
+  
+  .merrywrap {
+    height: 240px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    min-height: 240px;
+    flex-shrink: 0;
+    /* 確保禮物盒容器置中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .cover {
+    height: 25%;
+    min-height: 30px;
+  }
+  
+  .cover > div {
+    width: 32px;
+    height: 32px;
+    top: -32px;
+  }
+  
+  .cover:before,
+  .box:before {
+    width: 32px;
+  }
+  
+  .box {
+    height: 80%;
+    min-height: 96px;
+  }
+  
+  /* 限制氣球動畫移動範圍 */
+  @keyframes balloon1 {
+    0%, 100% {
+      transform: translate(0, 0) rotate(-5deg);
+    }
+    50% {
+      transform: translate(0, 15px) rotate(5deg);
+    }
+  }
+  
+  @keyframes balloon2 {
+    0%, 100% {
+      transform: translate(-10px, 20px) rotate(8deg);
+    }
+    50% {
+      transform: translate(0, -5px) rotate(-3deg);
+    }
+  }
+  
+  @keyframes balloon3 {
+    0%, 100% {
+      transform: translate(-15px, 0) rotate(-5deg);
+    }
+    50% {
+      transform: translate(0, -10px) rotate(10deg);
+    }
+  }
+  
+  @keyframes balloon4 {
+    0%, 100% {
+      transform: translate(-5px, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(0, 10px) rotate(15deg);
+    }
+  }
+  
+  @keyframes balloon5 {
+    0%, 100% {
+      transform: translate(5px, 0) rotate(10deg);
+    }
+    50% {
+      transform: translate(0, 15px) rotate(-10deg);
+    }
+  }
+  
+  @keyframes balloon7 {
+    0%, 100% {
+      transform: translate(0, 0) rotate(8deg);
+    }
+    50% {
+      transform: translate(0, 0) rotate(-8deg);
+    }
+  }
+  
+  /* 卡片響應式設定 - 手機版 */
+  .card-container #wrapper {
+    width: clamp(250px, 75vw, 300px) !important;
+    height: clamp(250px, 75vw, 300px) !important;
+    /* 移除過度限制 */
+  }
+  
+  /* 移除會造成頁面變大的hover效果 - 在觸控裝置上禁用 */
+  .card-container #wrapper:hover {
+    transform: none !important;
+  }
+  
+  /* 手機版卡片容器 hover 狀態 - 只在非觸控裝置上生效 */
+  @media (hover: hover) and (pointer: fine) {
+    .step-2 .card-container #wrapper:hover {
+      transform: translateY(calc(min(75vw, 75vh) / 2)) !important;
+    }
+  }
+  
+  /* 手機版蛋糕縮放 - 只調整 scale 保持比例不變形 */
+  .cake {
+    transform: scale(0.6) !important;
+  }
+  
+  .cake-text {
+    font-size: clamp(9px, 2vw, 11px) !important;
+    margin-top: 12px !important;
+  }
+}
+
+/* ===== 手機版額外保護措施 ===== */
+@media screen and (max-width: 480px) {
+  /* 確保body不會產生滾動 */
+  html, body {
+    overflow: hidden !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    position: relative;
+  }
+  
+  /* 卡片容器的保護 - 但不過度限制 */
+  .card-container {
+    max-width: 98vw !important;
+    max-height: 98vh !important;
+    /* 允許內容顯示 */
+    overflow: visible !important;
+  }
+  
+  /* wrapper的適度保護 */
+  .card-container #wrapper {
+    /* 移除過度限制，讓內容能完整顯示 */
+    overflow: visible !important;
+  }
+  
+  /* 禁用所有可能造成超出的transform */
+  .card-container #wrapper:hover {
+    transform: translateY(calc(min(75vw, 75vh) / 2)) !important;
+  }
+}
+
+/* ===== 卡片內容樣式 ===== */
+/* 卡片容器 - 初始隱藏，禮物盒打開後顯示 */
+.card-container {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+  z-index: 100;
+  /* 移除過度限制的尺寸設定 */
+  max-width: 95vw !important;
+  max-height: 95vh !important;
+  /* 允許內容完整顯示 */
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.step-2 .card-container {
+  opacity: 1;
+  visibility: visible;
+  animation: cardAppear 2s ease-out forwards;
+}
+
+@keyframes cardAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1) !important;
+  }
+  30% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.3) !important;
+  }
+  60% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(0.7) !important;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+}
+
+/* 卡片核心樣式 */
+#wrapper {
+  perspective: 1400px;
+  width: clamp(280px, 50vw, 350px);
+  height: clamp(280px, 50vw, 350px);
+  position: relative;
+  transition: transform 0.5s ease;
+  /* 移除可能造成裁切的限制 */
+  
+  /* CSS 變數定義 */
+  --color_1: #fffb86;
+  --color_2: #8698ff;
+  --color_3: #F5CBCB;
+  --color_1_darken: #f3ed4b;
+  --color_2_darken: #697def;
+  --color_3_darken: #FFB4B4;
+}
+
+#voorzijde {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: center top;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+  /* 確保內容不被裁切 */
+  overflow: visible;
+}
+
+#wrapper:hover #voorzijde {
+  transform: rotateX(180deg);
+}
+
+/* 只在非觸控裝置上啟用 hover 移動效果 */
+@media (hover: hover) and (pointer: fine) {
+  #wrapper:hover {
+    transform: translateY(clamp(50px, 18vh, 120px));
+  }
+}
+
+/* 桌面版卡片容器 hover 狀態修正 - 基礎設定，只在非觸控裝置上生效 */
+@media (hover: hover) and (pointer: fine) {
+  .step-2 .card-container #wrapper:hover {
+    /* 保持卡片容器的置中，適中移動距離避免上方超出 */
+    transform: translateY(clamp(90px, 23vw, 150px));
+  }
+}
+
+#voorzijde #binnen {
+  width: 100%;
+  height: 100%;
+  background: #333;
+  transform: rotateX(-180deg) translateZ(1px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  
+  border: 8px solid white;
+  box-sizing: border-box;
+  border-radius: 3px;
+  box-shadow: 0px 3px 13px 1px rgba(220, 220, 220, 0.6);
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* 允許內容完整顯示 */
+  overflow: visible;
+}
+
+#voorzijde #buiten {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  
+  border: 8px solid white;
+  box-sizing: border-box;
+  border-radius: 3px;
+  box-shadow: 0px 3px 13px 1px rgba(220, 220, 220, 0.6);
+  
+  background: var(--color_3);
+  background-image: linear-gradient(
+    90deg,
+    var(--color_3) 33.61%,
+    #ffffff 33.61%,
+    #ffffff 50%,
+    var(--color_3) 50%,
+    var(--color_3) 83.61%,
+    #ffffff 83.61%,
+    #ffffff 100%
+  );
+  background-size: 120px 120px;
+}
+
+/* 氣球樣式 */
+.balloon-1 {
+  width: 22%;
+  height: 26%;
+  border-radius: 50%;
+  background: var(--color_2);
+  box-shadow: inset -3px -4px 4px 1px var(--color_2_darken);
+  position: absolute;
+  top: 8%;
+  left: 5%;
+  z-index: 2;
+  transform: rotate(353deg);
+}
+
+.balloon-1::after {
+  content: "";
+  position: absolute;
+  bottom: -8%;
+  width: 18%;
+  height: 8%;
+  background: var(--color_2_darken);
+  left: 41%;
+  border-radius: 50%;
+}
+
+.balloon-1_thread {
+  width: 1px;
+  height: 70%;
+  background: #666666;
+  position: absolute;
+  top: 32%;
+  left: 16%;
+  transform: rotate(353deg);
+  transform-origin: top center;
+}
+
+.balloon-2 {
+  width: 22%;
+  height: 26%;
+  border-radius: 50%;
+  background: var(--color_1);
+  box-shadow: inset -3px -4px 4px 1px var(--color_1_darken);
+  position: absolute;
+  top: 18%;
+  left: 25%;
+  z-index: 2;
+  transform: rotate(6deg);
+}
+
+.balloon-2::after {
+  content: "";
+  position: absolute;
+  bottom: -8%;
+  width: 18%;
+  height: 8%;
+  background: var(--color_1_darken);
+  left: 41%;
+  border-radius: 50%;
+}
+
+.balloon-2_thread {
+  width: 1px;
+  height: 70%;
+  background: #666666;
+  position: absolute;
+  top: 42%;
+  left: 36%;
+  transform: rotate(6deg);
+  transform-origin: top center;
+}
+
+/* 生日祝福文字 */
+.birthday-text {
+  font-family: Comic Sans MS;
+  font-size: clamp(10px, 2.5vw, 16px);
+  padding: 6px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  width: 70%;
+  position: absolute;
+  bottom: 15%;
+  left: 15%;
+  border-radius: 8px;
+  border: 1px dashed #505050;
+  z-index: 3;
+  color: #333;
+  animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(255,255,255,0.5);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,215,0,0.6);
+  }
+}
+
+/* 蛋糕圖片樣式 */
+.cake-image {
+  position: absolute;
+  width: 65%;
+  height: auto;
+  bottom: 0%;
+  right: -5%;
+  z-index: 3;
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+/* 飄彩帶特效 */
+.confetti {
+  position: absolute;
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  animation: confettiFall 4s infinite linear;
+  z-index: 4;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.confetti-1 { top: -10%; left: 15%; background: #ff6b6b; animation-delay: 0s; }
+.confetti-2 { top: -10%; left: 60%; background: #4ecdc4; animation-delay: 0.5s; }
+.confetti-3 { top: -10%; left: 20%; background: #45b7d1; animation-delay: 1s; }
+.confetti-4 { top: -10%; left: 45%; background: #f9ca24; animation-delay: 1.5s; }
+.confetti-5 { top: -10%; left: 10%; background: #f0932b; animation-delay: 0.3s; }
+.confetti-6 { top: -10%; left: 80%; background: #eb4d4b; animation-delay: 0.8s; }
+.confetti-7 { top: -15%; left: 35%; background: #6c5ce7; animation-delay: 2s; }
+.confetti-8 { top: -15%; left: 70%; background: #fd79a8; animation-delay: 2.5s; }
+.confetti-9 { top: -15%; left: 25%; background: #00b894; animation-delay: 1.8s; }
+.confetti-10 { top: -15%; left: 55%; background: #fdcb6e; animation-delay: 2.2s; }
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+  25% { transform: translateY(30vh) rotate(90deg) scale(1.2); opacity: 0.8; }
+  50% { transform: translateY(60vh) rotate(180deg) scale(0.8); opacity: 0.6; }
+  75% { transform: translateY(90vh) rotate(270deg) scale(1.1); opacity: 0.4; }
+  100% { transform: translateY(120vh) rotate(360deg) scale(0.5); opacity: 0; }
+}
+
+/* 蛋糕容器 */
+.cake-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: 90%;
+  max-height: 90%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 蛋糕樣式 - 與 card.html 保持一致 */
+.cake {
+  position: relative;
+  width: 200px;
+  height: 160px;
+  margin: 0 auto;
+  transform: scale(0.9);
+  transform-origin: center center;
+}
+
+.plate {
+  width: 220px;
+  height: 90px;
+  position: absolute;
+  bottom: -8px;
+  left: -10px;
+  background-color: #ccc;
+  border-radius: 50%;
+  box-shadow: 0 2px 0 #b3b3b3, 0 4px 0 #b3b3b3, 0 5px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cake > * {
+  position: absolute;
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  width: 200px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #553c13;
+  box-shadow:
+    0 2px 0px #5a4018, 0 3px 0px #4d330e, 0 4px 0px #4c320d,
+    0 5px 0px #4b310c, 0 6px 0px #4a300b, 0 8px 0px #492f0a,
+    0 10px 0px #482e09, 0 12px 0px #472d08, 0 14px 0px #462c07,
+    0 16px 0px #452b06, 0 18px 0px #442a05, 0 20px 0px #432904,
+    0 22px 0px #422803;
+}
+
+.layer-top { top: 0px; }
+.layer-middle { top: 27px; }
+.layer-bottom { top: 54px; }
+
+.icing {
+  top: 2px;
+  left: 5px;
+  background-color: #f0e4d0;
+  width: 190px;
+  height: 72px;
+  border-radius: 50%;
+}
+
+.icing:before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  bottom: 5px;
+  left: 4px;
+  background-color: #f2e7d5;
+  box-shadow: 0 0 3px #f5eadc, 0 0 3px #f5eadc, 0 0 3px #f5eadc;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.drip {
+  display: block;
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 25px;
+  background-color: #f0e4d0;
+}
+
+.drip1 {
+  top: 43px;
+  left: 5px;
+  transform: skewY(15deg);
+  height: 38px;
+  width: 32px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.drip2 {
+  top: 56px;
+  left: 145px;
+  transform: skewY(-15deg);
+  width: 40px;
+  height: 48px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.drip3 {
+  top: 44px;
+  left: 70px;
+  width: 64px;
+  height: 48px;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+}
+
+.candle {
+  background-color: #7B020B;
+  width: 13px;
+  height: 40px;
+  border-radius: 7px / 3px;
+  top: -16px;
+  left: 50%;
+  margin-left: -6.5px;
+  z-index: 10;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.candle:hover {
+  transform: scale(1.05);
+}
+
+.candle:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #8f1a23;
+}
+
+.flame {
+  position: absolute;
+  background-color: orange;
+  width: 12px;
+  height: 28px;
+  border-radius: 8px 8px 8px 8px / 20px 20px 8px 8px;
+  top: -28px;
+  left: 50%;
+  margin-left: -6px;
+  z-index: 10;
+  box-shadow:
+    0 0 8px rgba(255, 165, 0, 0.5),
+    0 0 15px rgba(255, 165, 0, 0.5),
+    0 0 45px rgba(255, 165, 0, 0.5),
+    0 0 60px rgba(255, 165, 0, 0.5);
+  transform-origin: 50% 90%;
+  animation: flicker 1s ease-in-out alternate infinite;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.flame.extinguished {
+  opacity: 0;
+  transform: scale(0.3) skewX(0deg);
+  transition: all 0.5s ease-out;
+  animation: none;
+}
+
+.smoke {
+  position: absolute;
+  width: 3px;
+  height: 12px;
+  background: rgba(150, 150, 150, 0.8);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  top: -28px;
+  left: 50%;
+  margin-left: -1.5px;
+  z-index: 15;
+  opacity: 0;
+  animation: smokeRise 3s ease-out;
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0.8; transform: translateY(0) scale(0.5); }
+  50% { opacity: 0.4; transform: translateY(-16px) scale(1) skewX(5deg); }
+  100% { opacity: 0; transform: translateY(-32px) scale(1.5) skewX(10deg); }
+}
+
+@keyframes flicker {
+  0% {
+    transform: skewX(5deg);
+    box-shadow: 
+      0 0 6px rgba(255, 165, 0, 0.2),
+      0 0 12px rgba(255, 165, 0, 0.2),
+      0 0 35px rgba(255, 165, 0, 0.2),
+      0 0 50px rgba(255, 165, 0, 0.2);
+  }
+  25% {
+    transform: skewX(-5deg);
+    box-shadow:
+      0 0 6px rgba(255, 165, 0, 0.5),
+      0 0 12px rgba(255, 165, 0, 0.5),
+      0 0 35px rgba(255, 165, 0, 0.5),
+      0 0 50px rgba(255, 165, 0, 0.5);
+  }
+  50% {
+    transform: skewX(10deg);
+    box-shadow:
+      0 0 6px rgba(255, 165, 0, 0.3),
+      0 0 12px rgba(255, 165, 0, 0.3),
+      0 0 35px rgba(255, 165, 0, 0.3),
+      0 0 50px rgba(255, 165, 0, 0.3);
+  }
+  75% {
+    transform: skewX(-10deg);
+    box-shadow:
+      0 0 6px rgba(255, 165, 0, 0.4),
+      0 0 12px rgba(255, 165, 0, 0.4),
+      0 0 35px rgba(255, 165, 0, 0.4),
+      0 0 50px rgba(255, 165, 0, 0.4);
+  }
+  100% {
+    transform: skewX(5deg);
+    box-shadow:
+      0 0 6px rgba(255, 165, 0, 0.5),
+      0 0 12px rgba(255, 165, 0, 0.5),
+      0 0 35px rgba(255, 165, 0, 0.5),
+      0 0 50px rgba(255, 165, 0, 0.5);
+  }
+}
+
+.cake-text {
+  color: #f0e4d0;
+  font-family: Tahoma, 'Lato', sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+  margin-top: 20px;
+  font-size: clamp(12px, 2.5vw, 16px);
+  position: relative;
+  z-index: 10;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+#achterzijde {
+  width: 100%;
+  height: 100%;
+  background-color: #666a86;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 8px solid white;
+  box-sizing: border-box;
+  border-radius: 3px;
+  box-shadow: 0px 3px 13px 1px rgba(220, 220, 220, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(14px, 3vw, 20px);
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* 背面打字機內容樣式 */
+.card-back-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto; /* 確保內容區域可以接收點擊事件 */
+}
+
+.back-message-area {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+#typed-back-text {
+  font-size: clamp(12px, 2.8vw, 18px);
+  line-height: 1.6;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+  width: 100%;
+  height: 100%;
+  font-weight: 400;
+  font-family: 'Comic Sans MS', Arial, Helvetica, sans-serif;
+  letter-spacing: 0.3px;
+  text-align: left;
+  overflow: hidden;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding: 0;
+  pointer-events: auto; /* 確保文字可以被選取但不會觸發翻轉 */
+  user-select: text; /* 允許選取文字 */
+}
+
+/* 確保簽名正確右對齊 */
+#typed-back-text div {
+  text-align: right !important;
+  margin-top: 8px !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+/* 簽名區域固定定位 */
+.signature-area {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: auto;
+  z-index: 10;
+}
+
+#signature-text {
+  font-size: clamp(12px, 2.5vw, 16px);
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+  font-family: 'Comic Sans MS', Arial, Helvetica, sans-serif;
+  letter-spacing: 0.3px;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+/* ===== 卡片樣式結束 ===== */
+
+/* 桌面版文字區域專用調整 */
+@media screen and (min-width: 769px) {
+  .back-message-area {
+    padding: 20px;
+  }
+  
+  #typed-back-text {
+    font-size: clamp(14px, 2.5vw, 16px);
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+  }
+  
+  #signature-text {
+    font-size: clamp(12px, 2.2vw, 15px);
+  }
+}
+
+/* 手機版文字區域調整 */
+@media screen and (max-width: 768px) {
+  .back-message-area {
+    padding: 15px;
+  }
+  
+  #typed-back-text {
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+  }
+  
+  #signature-text {
+    font-size: clamp(10px, 2.5vw, 13px);
+  }
+}
+
+/* ===== 桌面版專用設定 ===== */
+@media screen and (min-width: 1024px) {
+  /* 桌面版卡片容器特殊處理 - 只在非觸控裝置上生效 */
+  @media (hover: hover) and (pointer: fine) {
+    .step-2 .card-container #wrapper:hover {
+      /* 桌面版適中移動距離，確保上方不超出螢幕 */
+      transform: translateY(clamp(70px, 23vh, 150px)) !important;
+    }
+    
+    #wrapper:hover {
+      /* 桌面版一般 hover 效果 */
+      transform: translateY(clamp(70px, 23vh, 150px));
+    }
+  }
+}
+
+/* ===== 大桌面版專用設定 ===== */
+@media screen and (min-width: 1440px) {
+  /* 大桌面版適中的移動距離 - 只在非觸控裝置上生效 */
+  @media (hover: hover) and (pointer: fine) {
+    .step-2 .card-container #wrapper:hover {
+      transform: translateY(clamp(90px, 26vh, 170px)) !important;
+    }
+    
+    #wrapper:hover {
+      transform: translateY(clamp(90px, 26vh, 170px));
+    }
+  }
+}
+</style>
+
+<body>
+  <!-- 氣球區域 -->
+  <div class="happy">
+    <div class="balloon balloon1 balloon-anim1"></div>
+    <div class="balloon balloon2 balloon-anim6"></div>
+    <div class="balloon balloon3 balloon-anim3"></div>
+    <div class="balloon balloon4 balloon-anim4"></div>
+    <div class="balloon balloon5 balloon-anim5"></div>
+  </div>
+  <div class="birthday">
+    <div class="balloon balloon3 balloon-anim6"></div>
+    <div class="balloon balloon1 balloon-anim2"></div>
+    <div class="balloon balloon4 balloon-anim1"></div>
+    <div class="balloon balloon2 balloon-anim6"></div>
+    <div class="balloon balloon1 balloon-anim4"></div>
+    <div class="balloon balloon3 balloon-anim5"></div>
+    <div class="balloon balloon2 balloon-anim1"></div>
+    <div class="balloon balloon4 balloon-anim6"></div>
+  </div>
+  
+  <!-- 禮物盒區域 -->
+  <div id="merrywrap" class="merrywrap">
+    <canvas id="snowfall"></canvas>
+    <div class="giftbox">
+      <div class="cover">
+        <div></div>
+      </div>
+      <div class="box"></div>
+    </div>
+    <div class="icons">
+      <div class="row"> 
+      </div> 
+    </div>
+    
+    <!-- 卡片內容 - 禮物盒打開後顯示 -->
+    <div id="card-container" class="card-container">
+      <div id="wrapper">
+        <div id="achterzijde">
+          <div class="card-back-content">
+            <div class="back-message-area">
+              <span id="typed-back-text"></span>
+            </div>
+            <div class="signature-area">
+              <span id="signature-text">by 琬螢</span>
+            </div>
+          </div>
+        </div>
+        <div id="voorzijde">
+          <div id="binnen">
+            <div class="cake-container">
+              <div class="cake">
+                <div class="plate"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+                <div class="icing"></div>
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+                <div class="candle">
+                  <div class="flame"></div>
+                </div>
+              </div>
+              <div class="cake-text">
+                <div>Make a wish!</div>
+                <div style="font-size: 0.8em; opacity: 0.7; margin-top: 5px;">Click the candle</div>
+              </div>
+            </div>
+          </div>
+          <div id="buiten">
+            <span class="balloon-1"></span>
+            <span class="balloon-1_thread"></span>
+            <span class="balloon-2"></span>
+            <span class="balloon-2_thread"></span>
+            <img src="pic/cake.png" alt="Birthday Cake" class="cake-image">
+            <p class="birthday-text">Happy Birthday!</p>
+            
+            <!-- 飄彩帶特效 -->
+            <div class="confetti confetti-1"></div>
+            <div class="confetti confetti-2"></div>
+            <div class="confetti confetti-3"></div>
+            <div class="confetti confetti-4"></div>
+            <div class="confetti confetti-5"></div>
+            <div class="confetti confetti-6"></div>
+            <div class="confetti confetti-7"></div>
+            <div class="confetti confetti-8"></div>
+            <div class="confetti confetti-9"></div>
+            <div class="confetti confetti-10"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script>
+    window.onload=function(){
+  var merrywrap=document.getElementById("merrywrap");
+  var box=merrywrap.getElementsByClassName("giftbox")[0];
+  var step=1;
+  var stepMinutes=[2000,2000,1000,1000];
+  function init(){
+          box.addEventListener("click",openBox,false);
+  }
+  function stepClass(step){
+    merrywrap.className='merrywrap';
+    merrywrap.className='merrywrap step-'+step;
+    // 同時將 step 類別添加到 body，以便氣球動畫生效
+    document.body.className = 'step-' + step;
+    
+    // 當禮物盒開始打開時（step-2），立即初始化卡片功能
+    if (step === 2) {
+      setTimeout(initCardFunctions, 500); // 稍微延遲500ms確保DOM已更新
+    }
+  }
+  function openBox(){
+    if(step===1){
+      box.removeEventListener("click",openBox,false); 
+    }  
+    stepClass(step); 
+    if(step===3){ 
+    } 
+    if(step===4){ 
+       return;
+    }     
+    setTimeout(openBox,stepMinutes[step-1]);
+    step++;  
+  }
+   
+  init();
+}
+
+// 卡片相關功能
+function initCardFunctions() {
+  // 蠟燭火焰點擊熄滅功能
+  function addCandleInteraction() {
+    const candles = document.querySelectorAll('.candle');
+    
+    candles.forEach(candle => {
+      candle.addEventListener('click', function(e) {
+        e.stopPropagation(); // 防止觸發其他事件
+        
+        const flame = this.querySelector('.flame');
+        if (flame && !flame.classList.contains('extinguished')) {
+          // 熄滅火焰
+          flame.classList.add('extinguished');
+          
+          // 創建煙霧效果
+          const smoke = document.createElement('div');
+          smoke.className = 'smoke';
+          this.appendChild(smoke);
+          
+          // 3秒後移除煙霧元素
+          setTimeout(() => {
+            if (smoke.parentNode) {
+              smoke.parentNode.removeChild(smoke);
+            }
+          }, 3000);
+          
+          // 8秒後重新點燃（可選功能）
+          setTimeout(() => {
+            flame.classList.remove('extinguished');
+          }, 8000);
+        }
+      });
+    });
+  }
+
+  // 卡片翻轉功能
+  function addCardInteraction() {
+    const wrapper = document.querySelector('#wrapper');
+    const cardContainer = document.querySelector('.card-container');
+    
+    if (wrapper) {
+      // 檢測是否為觸控裝置
+      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      
+      // 觸控狀態追蹤
+      let isCardFlipped = false;
+      
+      if (isTouchDevice) {
+        // 觸控裝置：統一在 wrapper 上處理點擊事件
+        const voorzijde = wrapper.querySelector('#voorzijde');
+        const achterzijde = wrapper.querySelector('#achterzijde');
+        
+        const handleWrapperTouch = function(e) {
+          e.stopPropagation();
+          
+          // 如果點擊的是蠟燭，不要翻轉卡片
+          if (e.target.closest('.candle')) {
+            return;
+          }
+          
+          if (!isCardFlipped) {
+            // 正面狀態：翻轉到背面
+            isCardFlipped = true;
+            voorzijde.style.transform = 'rotateX(180deg)';
+            // 手機/平板版使用適當的移動距離
+            if (window.innerWidth <= 480) {
+              wrapper.style.transform = 'translateY(calc(min(75vw, 75vh) / 2))';
+            } else if (window.innerWidth <= 768) {
+              wrapper.style.transform = 'translateY(clamp(60px, 20vw, 120px))';
+            } else {
+              wrapper.style.transform = 'translateY(40px)';
+            }
+            // 啟動打字機效果
+            setTimeout(() => {
+              addBackTypingEffect();
+              // 額外檢查確保內容顯示
+              setTimeout(ensureBackContentVisible, 200);
+            }, 600);
+          } else {
+            // 背面狀態：檢查點擊位置
+            // 如果點擊的是文字內容區域，不要翻轉回正面
+            if (e.target.closest('.card-back-content') || 
+                e.target.closest('#typed-back-text') || 
+                e.target.closest('.signature-area')) {
+              return;
+            }
+            
+            // 點擊背面空白區域：翻轉回正面
+            isCardFlipped = false;
+            voorzijde.style.transform = '';
+            wrapper.style.transform = '';
+            clearBackTypingEffect();
+          }
+        };
+        
+        // 在 wrapper 上監聽觸控事件
+        wrapper.addEventListener('click', handleWrapperTouch);
+        wrapper.addEventListener('touchend', handleWrapperTouch);
+        
+        // 點擊卡片容器外區域或按 ESC 鍵關閉卡片
+        document.addEventListener('click', function(e) {
+          if (cardContainer && !wrapper.contains(e.target)) {
+            const voorzijde = wrapper.querySelector('#voorzijde');
+            if (isCardFlipped && voorzijde && voorzijde.style.transform === 'rotateX(180deg)') {
+              isCardFlipped = false;
+              voorzijde.style.transform = '';
+              wrapper.style.transform = '';
+              clearBackTypingEffect();
+            }
+          }
+        });
+        
+        // 按 ESC 鍵關閉卡片
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            const voorzijde = wrapper.querySelector('#voorzijde');
+            if (isCardFlipped && voorzijde && voorzijde.style.transform === 'rotateX(180deg)') {
+              isCardFlipped = false;
+              voorzijde.style.transform = '';
+              wrapper.style.transform = '';
+              clearBackTypingEffect();
+            }
+          }
+        });
+      } else {
+        // 非觸控裝置（桌面版）：使用 hover 事件
+        wrapper.addEventListener('mouseenter', function(e) {
+          // 如果滑鼠懸停在蠟燭上，不觸發打字機效果
+          if (e.target.closest('.candle')) {
+            return;
+          }
+          // 啟動打字機效果
+          setTimeout(() => {
+            addBackTypingEffect();
+            // 額外檢查確保內容顯示
+            setTimeout(ensureBackContentVisible, 200);
+          }, 600); // 等待 CSS hover 翻轉動畫完成後啟動
+        });
+        
+        wrapper.addEventListener('mouseleave', function() {
+          // 清除打字機效果
+          clearBackTypingEffect();
+        });
+      }
+    }
+  }
+
+  // 打字機效果變數
+  let typedInstance = null;
+  let hasTypedOnce = false; // 追蹤是否已經執行過第一次動畫
+  
+  // Base64 編碼的訊息內容
+  const encodedMessage = "SGkg6ZuFfn48YnI+PGJyPuWkp+WtuOeVoualreW+jOWwseW+iOS5heaykuWvq+mBjueUn+aXpeWNoeeJh+S6hiwg56qB54S25oOz6Kmm6Kmm55yL5LiN5LiA5qij55qE56Wd56aP5pa55byPLCDluIzmnJvlprPnnIvliLDnmoTmiJDmnpzmmK/mraPluLjnmoQsIOS5n+W4jOacm+Wms+acg+WWnOatoemAmeeoruW9ouW8j+eahOWNoeeJh35+PGJyPjxicj7npZ3lprPnlJ/ml6Xlv6vmqILvvIE8YnI+5aSp5aSp6ZaL5b+D44CB5bm456aP5YGl5bq3IPCfkpU=";
+  
+  // 正確的 UTF-8 base64 解碼函數
+  function decodeBase64UTF8(str) {
+    return decodeURIComponent(atob(str).split('').map(function(c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+  }
+  
+  const fullMessage = decodeBase64UTF8(encodedMessage);
+
+  // 添加背面打字機效果
+  function addBackTypingEffect() {
+    const typedElement = document.querySelector('#typed-back-text');
+    const signatureElement = document.querySelector('#signature-text');
+    
+    // 確保元素存在
+    if (!typedElement) {
+      return;
+    }
+    
+    if (!hasTypedOnce) {
+      // 第一次：執行打字機動畫
+      if (typeof Typed !== 'undefined') {
+        // 清空之前的內容
+        typedElement.innerHTML = '';
+        if (signatureElement) signatureElement.style.opacity = '0';
+        
+        // 銷毀之前的實例
+        if (typedInstance) {
+          typedInstance.destroy();
+        }
+        
+        typedInstance = new Typed('#typed-back-text', {
+          strings: [fullMessage],
+          typeSpeed: 40,
+          backSpeed: 0,
+          loop: false,
+          showCursor: false,
+          autoInsertCss: true,
+          contentType: 'html', // 支援 HTML 標籤
+          onComplete: function() {
+            // 動畫完成後設定標記並顯示簽名
+            hasTypedOnce = true;
+            if (signatureElement) {
+              setTimeout(() => {
+                signatureElement.style.opacity = '1';
+              }, 500);
+            }
+          }
+        });
+      } else {
+        // Typed.js 未載入時的備用方案
+        typedElement.innerHTML = fullMessage;
+        if (signatureElement) {
+          signatureElement.style.opacity = '1';
+        }
+        hasTypedOnce = true;
+      }
+    } else {
+      // 之後的次數：直接顯示完整內容
+      typedElement.innerHTML = fullMessage;
+      if (signatureElement) {
+        signatureElement.style.opacity = '1';
+      }
+    }
+  }
+
+  // 檢查並確保背面內容顯示
+  function ensureBackContentVisible() {
+    const typedElement = document.querySelector('#typed-back-text');
+    const signatureElement = document.querySelector('#signature-text');
+    
+    // 如果內容為空，則顯示完整內容
+    if (typedElement && typedElement.innerHTML.trim() === '') {
+      setTimeout(() => {
+        if (hasTypedOnce) {
+          // 如果已經執行過動畫，直接顯示完整內容
+          typedElement.innerHTML = fullMessage;
+          if (signatureElement) {
+            signatureElement.style.opacity = '1';
+          }
+        } else {
+          // 如果還沒執行過動畫，重新啟動打字機效果
+          addBackTypingEffect();
+        }
+      }, 100);
+    }
+  }
+
+  // 清除打字機效果
+  function clearBackTypingEffect() {
+    const typedElement = document.querySelector('#typed-back-text');
+    const signatureElement = document.querySelector('#signature-text');
+    
+    if (typedElement) {
+      typedElement.innerHTML = '';
+    }
+    
+    if (signatureElement) {
+      signatureElement.style.opacity = '0';
+    }
+    
+    if (typedInstance) {
+      typedInstance.destroy();
+      typedInstance = null;
+    }
+  }
+
+  // 初始化所有卡片功能
+  addCandleInteraction();
+  addCardInteraction();
+}
+</script>
+</body>
+</html>
